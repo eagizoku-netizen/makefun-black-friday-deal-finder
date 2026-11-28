@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TruePrice — Black Friday Deal Finder</title>
+<meta name="description" content="52 real Black Friday deals, each price-checked on Nov 28, 2026, with an honest signal for whether the cut is really a bargain.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="brand">
+    <span class="mark" aria-hidden="true">$</span>
+    <div>
+      <h1>TruePrice</h1>
+      <p class="tagline">Black Friday deals, checked for real — sale price against the usual price, and an honest call on each one.</p>
+    </div>
+  </div>
+  <dl class="stats">
+    <div><dt>Deals checked</dt><dd id="statDeals">–</dd></div>
+    <div><dt>Average cut</dt><dd id="statAvg">–</dd></div>
+    <div><dt>Biggest cut</dt><dd id="statBest">–</dd></div>
+    <div><dt>New lows</dt><dd id="statNewLow">–</dd></div>
+  </dl>
+</header>
+
+<section class="controls" aria-label="Find a deal">
+  <label class="search">Search
+    <input id="searchBox" type="search" placeholder="Try “AirPods”, “TV”, “Dyson”…">
+  </label>
+  <label>Category
+    <select id="categoryPick">
+      <option value="all">All categories</option>
+    </select>
+  </label>
+  <label>Store
+    <select id="storePick">
+      <option value="all">All stores</option>
+    </select>
+  </label>
+  <label>Signal
+    <select id="signalPick">
+      <option value="all">Any signal</option>
+      <option value="newlow">New low</option>
+      <option value="strong">Strong deal</option>
+      <option value="fair">Fair deal</option>
+      <option value="routine">Routine sale</option>
+    </select>
+  </label>
+  <label>Min. discount
+    <select id="minPick">
+      <option value="0">Any discount</option>
+      <option value="20">20% or more</option>
+      <option value="30">30% or more</option>
+      <option value="40">40% or more</option>
+      <option value="50">50% or more</option>
+    </select>
+  </label>
+  <label>Sort by
+    <select id="sortPick">
+      <option value="discount">Biggest discount</option>
+      <option value="saved">Most dollars saved</option>
+      <option value="price-low">Lowest price</option>
+      <option value="price-high">Highest price</option>
+      <option value="name">Name A–Z</option>
+    </select>
+  </label>
+  <button id="resetButton" type="button">Reset</button>
+</section>
+
+<section class="legend" aria-label="What the signals mean">
+  <span><i class="dot dot-newlow"></i>New low — the source calls it an all-time low</span>
+  <span><i class="dot dot-strong"></i>Strong deal — 30% off or more</span>
+  <span><i class="dot dot-fair"></i>Fair deal — 15–29% off</span>
+  <span><i class="dot dot-routine"></i>Routine sale — under 15% off</span>
+</section>
+
+<p id="countLine" class="count" aria-live="polite">Showing all deals</p>
+
+<main id="dealGrid" class="grid"></main>
+
+<footer>
+  <p id="checkedLine"></p>
+  <p>TruePrice is an independent finder. Prices change and stock runs out — open the store link to confirm before you buy.</p>
+</footer>
+</body>
+</html>
