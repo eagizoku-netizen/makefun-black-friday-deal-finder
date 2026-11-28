@@ -10,7 +10,7 @@
 // Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDossier } from "./vendor/makefun-frontend.ts";
@@ -18,9 +18,6 @@ import { buildDossier } from "./vendor/makefun-frontend.ts";
 const repoRoot = fileURLToPath(new URL(".", import.meta.url));
 const handInDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
-// Start from an empty hand-in directory so a stale file from an earlier
-// run can never ride along into the entry.
-rmSync(handInDir, { recursive: true, force: true });
 mkdirSync(handInDir, { recursive: true });
 cpSync(join(repoRoot, "app"), join(handInDir, "app"), { recursive: true });
 mkdirSync(join(handInDir, "screenshots"), { recursive: true });
